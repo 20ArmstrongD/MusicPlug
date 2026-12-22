@@ -27,6 +27,8 @@ The installed Music scripting dictionary does not expose the live Up Next queue.
 
 ## Appearance
 
+See the [animated appearance walkthrough](images/appearance-switching.gif) to follow the appearance menu and compare the player modes.
+
 ### Real appearance examples
 
 | Album colors | Light | Dark |
@@ -61,6 +63,8 @@ The application icon's Default, Dark, Clear, and Tinted styles follow macOS **Ap
 - **Move below menu bar:** clears the saved position and returns the player below its menu bar icon.
 
 ## Menu bar icon
+
+Follow the [animated menu customization walkthrough](images/menu-customization.gif) to see the native icon picker and how the music-note option changes the available controls.
 
 ![Menu bar customization](images/menu-bar-settings.png)
 
