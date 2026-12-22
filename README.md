@@ -13,7 +13,7 @@ Built with **SwiftUI · AppKit · Core Animation**. No third-party package depen
 **Distribution status:** versioned ZIP packaging and a Homebrew cask are prepared, but the first production download must still be published. Builds are ad-hoc signed and not Apple-notarized; macOS may block a downloaded app on first launch. See the [release/install guide](docs/RELEASING.md).
 
 <p align="center">
-  <img src="docs/images/player.jpg" width="348" alt="MusicPlug compact player showing artwork, track details, playback controls, and Open Apple Music button">
+  <img src="docs/images/player.png" width="348" alt="MusicPlug compact player showing artwork, track details, playback controls, and Open Apple Music button">
 </p>
 
 [Features](#features) · [Screenshots](#screenshots) · [Build & run](#build--run) · [User guide](docs/USER_GUIDE.md) · [Development](docs/DEVELOPMENT.md) · [Releases & Homebrew](docs/RELEASING.md) · [Upload to GitHub](docs/GITHUB.md)
@@ -39,13 +39,30 @@ See the [full user guide](docs/USER_GUIDE.md) for each setting and its behavior.
 
 ## Screenshots
 
-These are real captures of the running application, not mockups. Track artwork, metadata, and colors depend on the current music. The original app icon was exported from the compiled approved Icon Composer asset.
+These are real captures of MusicPlug playing **“Searching (LP Version)” by Change**. Playback continued during capture, so the timestamps vary. The PNGs have transparent rounded corners; text, artwork, and controls were not regenerated or retouched.
 
-| Compact player | Settings overview | Menu bar customization |
+### Player appearances
+
+| Album colors | Light | Dark |
 | :---: | :---: | :---: |
-| ![Player with album artwork and playback controls](docs/images/player.jpg) | ![MusicPlug grouped settings and appearance picker](docs/images/settings.jpg) | ![Vinyl and stylus, animation, track text, and paused behavior settings](docs/images/menu-bar-settings.jpg) |
+| ![Album colors player showing Searching by Change](docs/images/appearance-album.png) | ![Light player showing Searching by Change](docs/images/appearance-light.png) | ![Dark player showing Searching by Change](docs/images/appearance-dark.png) |
 
-![General settings with version, manual update check, automatic-check toggle, and release status](docs/images/updates.jpg)
+| Liquid Glass — Regular | Liquid Glass — Clear |
+| :---: | :---: |
+| ![Regular Liquid Glass player](docs/images/appearance-glass.png) | ![Clear Liquid Glass player](docs/images/appearance-glass-clear.png) |
+
+The glass captures use the existing 30% shading and zero tint; their look depends on the content behind the window. All five captures use the same player size. Choose **Settings → Appearance** to change modes, or **Material** within Liquid Glass to choose Regular/Clear.
+
+<details>
+<summary>Settings, menu bar customization, and update controls</summary>
+
+| Settings overview | Menu bar customization |
+| :---: | :---: |
+| ![Grouped settings and appearance picker](docs/images/settings.png) | ![Vinyl and stylus, animation, track text, and paused behavior settings](docs/images/menu-bar-settings.png) |
+
+<img src="docs/images/updates.png" width="354" alt="General settings with version, update check, automatic checks, and release status">
+
+</details>
 
 The app icon and the menu bar symbol are separate: macOS styles the layered application icon; the menu bar uses a compact monochrome template image. Player appearance settings change the player window.
 
