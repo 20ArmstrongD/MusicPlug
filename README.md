@@ -1,139 +1,182 @@
 <p align="center">
-  <img src="docs/images/app-icon.png" width="128" height="128" alt="MusicPlug copper record and stylus app icon">
+  <img src="docs/images/app-icon.png" width="112" height="112" alt="MusicPlug record and copper stylus icon">
 </p>
 
-# MusicPlug
+<h1 align="center">MusicPlug</h1>
 
-**Apple Music controls, one glance away.**
-
-MusicPlug is a native macOS menu bar companion that controls Apple’s existing Music app. **It is not a separate music player:** Music handles playback, your library, streaming, and the Up Next queue. Open a small floating player, see the current track and artwork, and control playback without switching windows. A copper-accented app icon and a matching monochrome vinyl-and-stylus menu bar symbol give it a consistent identity.
-
-Built with **SwiftUI · AppKit · Core Animation**. No third-party package dependencies.
-
-**Distribution status:** versioned ZIP packaging and a Homebrew cask are prepared, but the first production download must still be published. Builds are ad-hoc signed and not Apple-notarized; macOS may block a downloaded app on first launch. See the [release/install guide](docs/RELEASING.md).
+<p align="center"><strong>Your music. Within reach.</strong></p>
 
 <p align="center">
-  <img src="docs/images/player.png" width="348" alt="MusicPlug compact player showing artwork, track details, playback controls, and Open Apple Music button">
+  A small, native menu bar companion for Apple Music on macOS.<br>
+  See what’s playing, skip a track, and get back to what you were doing.
 </p>
 
-[Features](#features) · [Screenshots](#screenshots) · [Build & run](#build--run) · [User guide](docs/USER_GUIDE.md) · [Development](docs/DEVELOPMENT.md) · [Releases & Homebrew](docs/RELEASING.md) · [Upload to GitHub](docs/GITHUB.md)
+<p align="center">
+  <a href="https://github.com/20ArmstrongD/MusicPlug/releases">View releases</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#choose-your-look">Appearance gallery</a> ·
+  <a href="docs/USER_GUIDE.md">User guide</a>
+</p>
 
-## Features
+<p align="center">
+  <img src="docs/images/player.png" width="368" alt="MusicPlug playing Searching by Change, with album artwork, timeline, playback controls, and an Open Apple Music button">
+</p>
 
-| Feature | What it does |
-| --- | --- |
-| Now playing | Displays the Music app's current title, artist, artwork, playback position, and remaining time in the compact layout. |
-| Open Apple Music | Bring Music to the front from the compact or expanded player, including while a song is playing. |
-| Playback controls | Play/pause, previous/next track, seek, and adjust the Music app's volume. |
-| Floating player | Drag and resize the window; the layout adapts to available space and remembers its size and position. |
-| Vinyl artwork | Show a spinning record with album artwork at its center; in the compact layout, choose vinyl or square artwork. |
-| Four player appearances | Album colors, Liquid Glass, Light, and Dark. Glass offers Regular/Clear material; non-album modes offer tint controls. |
-| Native app icon | Layered Icon Composer asset with macOS-managed default/light, dark, clear, and tinted appearances. |
-| Menu bar choices | Vinyl + stylus, vinyl, or a music note; optional spinning vinyl and track text. Template rendering follows the system's menu bar contrast. |
-| Flexible interaction | Choose hover and click actions, opening/dismissal delays, a quick menu, and right-click vinyl toggling. |
-| Keyboard shortcut | Optionally use Control–Option–M or Control–Option–A to toggle the vinyl/menu-note presentation. |
-| Production updates | Check GitHub for published stable releases, open release notes/downloads, and update using ZIP replacement or Homebrew. No automatic code installation. |
-| Personal preferences | Configure paused appearance, hide animation, quick-menu items, and launch at login. |
+MusicPlug gives **Apple’s existing Music app** a compact floating controller. Music still handles your library, streaming, audio playback, and Up Next queue. MusicPlug keeps the controls close while you work.
 
-See the [full user guide](docs/USER_GUIDE.md) for each setting and its behavior. MusicPlug controls **Apple's Music app**, rather than acting as a standalone music player or a universal Spotify/browser controller.
+## A little player that fits your Mac
 
-## Screenshots
+- **Control the essentials.** Play/pause, skip, seek, and adjust Music’s volume without switching windows.
+- **Keep the song in view.** See the title, artist, album artwork, elapsed time, and time remaining in the compact player.
+- **Put it where you want it.** Drag and resize the floating window; MusicPlug remembers its size and position.
+- **Make it yours.** Choose album-inspired colors, Liquid Glass, Light, or Dark, with shading and tint options where available.
+- **Keep the menu bar tidy.** Pick vinyl + stylus, vinyl, or a music note. Add spinning grooves or track text if you like.
+- **Jump into Music.** Open Apple Music directly from the player whenever you want your library or Up Next.
 
-These are real captures of MusicPlug playing **“Searching (LP Version)” by Change**. Playback continued during capture, so the timestamps vary. The PNGs have transparent rounded corners; text, artwork, and controls were not regenerated or retouched.
+## Choose your look
 
-### Player appearances
+Same player, five looks. These are real screenshots playing **“Searching (LP Version)” by Change**.
 
 | Album colors | Light | Dark |
 | :---: | :---: | :---: |
-| ![Album colors player showing Searching by Change](docs/images/appearance-album.png) | ![Light player showing Searching by Change](docs/images/appearance-light.png) | ![Dark player showing Searching by Change](docs/images/appearance-dark.png) |
+| ![Album colors appearance](docs/images/appearance-album.png) | ![Light appearance](docs/images/appearance-light.png) | ![Dark appearance](docs/images/appearance-dark.png) |
 
-| Liquid Glass — Regular | Liquid Glass — Clear |
+| Liquid Glass · Regular | Liquid Glass · Clear |
 | :---: | :---: |
-| ![Regular Liquid Glass player](docs/images/appearance-glass.png) | ![Clear Liquid Glass player](docs/images/appearance-glass-clear.png) |
+| ![Regular Liquid Glass appearance](docs/images/appearance-glass.png) | ![Clear Liquid Glass appearance](docs/images/appearance-glass-clear.png) |
 
-The glass captures use the existing 30% shading and zero tint; their look depends on the content behind the window. All five captures use the same player size. Choose **Settings → Appearance** to change modes, or **Material** within Liquid Glass to choose Regular/Clear.
+Choose a look in **Settings → Appearance**. Liquid Glass also offers Regular and Clear materials; its appearance changes with the background behind the window.
 
 <details>
-<summary>Settings, menu bar customization, and update controls</summary>
+<summary>Explore the settings</summary>
 
-| Settings overview | Menu bar customization |
+| Player preferences | Menu bar preferences |
 | :---: | :---: |
-| ![Grouped settings and appearance picker](docs/images/settings.png) | ![Vinyl and stylus, animation, track text, and paused behavior settings](docs/images/menu-bar-settings.png) |
+| ![MusicPlug appearance and player settings](docs/images/settings.png) | ![MusicPlug menu bar icon, spinning vinyl, track text, and paused behavior settings](docs/images/menu-bar-settings.png) |
 
-<img src="docs/images/updates.png" width="354" alt="General settings with version, update check, automatic checks, and release status">
+Fine-tune hover and click actions, opening/dismissal delays, hide animations, the quick menu, paused behavior, and launch at login. Optional **Control–Option–M** or **Control–Option–A** shortcuts toggle the vinyl/music-note menu bar presentation.
+
+The [user guide](docs/USER_GUIDE.md) walks through every setting.
 
 </details>
 
-The app icon and the menu bar symbol are separate: macOS styles the layered application icon; the menu bar uses a compact monochrome template image. Player appearance settings change the player window.
+## Install
 
-## Build & run
+You’ll need **macOS 26 or later** and Apple’s **Music** app.
 
-### Requirements
+Check [GitHub Releases](https://github.com/20ArmstrongD/MusicPlug/releases) for a published production ZIP. **If no ZIP is listed, a packaged download isn’t available yet**; you can build from source using the instructions below. Homebrew installation also depends on the release ZIP being published and its cask being available on the default branch.
 
-- A Mac with **macOS 26 or later** for the documented visual feature set.
-- **Python 3.9+** for build metadata and release packaging (standard library only).
-- **Full Xcode**, including `actool`, Swift, and Icon Composer support. Command Line Tools alone do not provide the complete icon build pipeline.
-- Apple's **Music** app and a selected track for playback controls. A subscription is only relevant to the music you choose to play; MusicPlug does not provide a music service.
+### Download a ZIP
 
-The current app was built and checked on macOS 27.3 with Xcode 27.3. Other OS/toolchain combinations have not been verified.
+When a production release is available:
 
-From the repository directory:
+1. Download `MusicPlug-X.Y.Z-universal.zip` from [Releases](https://github.com/20ArmstrongD/MusicPlug/releases).
+2. Open the ZIP and drag **MusicPlug.app** into **Applications**.
+3. Open MusicPlug. Its controls live in the menu bar; it does not use a Dock icon.
+
+**Before you install:** current builds are ad-hoc signed and **not Apple-notarized**. macOS may block first launch. Review [Apple’s guidance on downloaded apps](https://support.apple.com/en-us/102445) and install only software you trust. MusicPlug does not alter Gatekeeper or remove quarantine protections.
+
+### Install with Homebrew
+
+Once the production ZIP and cask are published:
+
+```sh
+brew tap 20ArmstrongD/musicplug https://github.com/20ArmstrongD/MusicPlug.git
+brew install --cask 20ArmstrongD/musicplug/musicplug
+```
+
+This uses MusicPlug’s own third-party tap, rather than Homebrew’s official cask collection. It installs the same non-notarized app as the ZIP. See the [installation and release guide](docs/RELEASING.md) for details.
+
+## Your first song
+
+1. Open **Music** and choose a song.
+2. Open **MusicPlug** and allow it to control Music when macOS asks.
+3. Click the menu bar icon to show the player; click the **gear** to customize it.
+
+You can also configure the player to open on hover. Enable **Settings → General → Launch at login** if you’d like MusicPlug to start with your Mac.
+
+If you denied access, review **System Settings → Privacy & Security → Automation**, then use **Retry** in MusicPlug. More help is in the [troubleshooting guide](docs/USER_GUIDE.md#troubleshooting).
+
+## Staying up to date
+
+Use **Settings → General → Check for Updates…**, or the update action in the quick menu. Automatic checking is on by default: MusicPlug checks on launch and every 24 hours while running. You can turn it off in General settings.
+
+When a newer production release is available, MusicPlug offers to open its release page. It does not silently download or install updates.
+
+- **ZIP users:** quit MusicPlug and replace the app in Applications with the newer download.
+- **Homebrew users:** quit MusicPlug, run the commands below, then reopen it:
+
+  ```sh
+  brew update
+  brew upgrade --cask 20ArmstrongD/musicplug/musicplug
+  ```
+
+Your music continues playing in Apple Music while MusicPlug is closed. Drafts and prereleases are not offered as production updates. Older builds without update checking need a one-time manual upgrade.
+
+## Questions
+
+**Is this another music player?**
+
+MusicPlug is a controller for Apple’s Music app. It doesn’t host music, replace your library, or provide a streaming service.
+
+**Do I need an Apple Music subscription?**
+
+MusicPlug itself does not require one. Music availability depends on what you play in the Music app, including your own library.
+
+**Does it work with Spotify?**
+
+Spotify support is not implemented. MusicPlug currently controls Apple’s Music app only.
+
+**Can I see Up Next?**
+
+Use **Open Apple Music** in the player to view the queue in Music. An embedded Up Next list is not currently available.
+
+**Does it change my Mac’s volume?**
+
+The volume control adjusts the Music app’s volume, not the system master volume.
+
+## Privacy
+
+No MusicPlug account or analytics SDK is required. Preferences stay on your Mac. With your Automation permission, MusicPlug reads the current track and artwork and sends playback commands to Music.
+
+Update checks contact GitHub’s public Releases API with the installed app version, without an account token or music metadata. Disable automatic checks in General settings if you prefer manual checks. Apple’s Music app may separately use the network for streaming and other Music features.
+
+## Build from source
+
+<details>
+<summary>Developer requirements and build commands</summary>
+
+You’ll need full **Xcode** with Swift, `actool`, and Icon Composer support, plus **Python 3.9+**. Command Line Tools alone do not provide the complete icon build pipeline. No third-party package dependencies are required.
+
+From a source checkout:
 
 ```sh
 ./build.sh
 open MusicPlug.app
 ```
 
-Add `--universal` to build for both Apple Silicon and Intel; `VERSION` and `BUILD_NUMBER` define release metadata.
+For a universal Apple Silicon/Intel build:
 
-The script compiles `MusicPlug.icon` into `Assets.car` and an `.icns` fallback, writes the app bundle metadata, compiles `MusicPlug.swift`, then ad-hoc signs and verifies `MusicPlug.app`. The generated app is ignored by Git.
+```sh
+./build.sh --universal
+```
 
-Xcode is expected at `/Applications/Xcode.app`. If yours is elsewhere:
+The current build was checked on macOS 27.3 with Xcode 27.3. Both architectures compile, but Intel runtime testing remains outstanding. The app targets macOS 26 or later.
+
+Xcode defaults to `/Applications/Xcode.app`. If yours is elsewhere:
 
 ```sh
 DEVELOPER_DIR="/path/to/Xcode.app/Contents/Developer" ./build.sh
 ```
 
-### First launch
+`VERSION` and `BUILD_NUMBER` define release metadata. The build compiles the layered app icon and Swift sources, then ad-hoc signs and verifies `MusicPlug.app`. Generated app bundles and local backups are excluded from Git.
 
-1. Open Music and select a track.
-2. Open MusicPlug and allow it to control Music when macOS asks.
-3. Use the menu bar icon to open the player; use its gear button for Settings.
-4. Optionally move the built app to Applications before enabling launch at login. Quit an older running copy before launching a replacement build.
+[Development and verification](docs/DEVELOPMENT.md) · [Packaging and publishing](docs/RELEASING.md) · [GitHub workflow](docs/GITHUB.md)
 
-If access was denied, review **System Settings → Privacy & Security → Automation**, then use **Retry** in MusicPlug. See [troubleshooting](docs/USER_GUIDE.md#troubleshooting) for other cases.
+</details>
 
-## Privacy & permissions
+## Feedback & license
 
-MusicPlug uses Apple Events to read track metadata/artwork and control the local Music app. Preferences are stored locally using macOS user defaults. There is no analytics SDK or account sign-in. Update checks contact GitHub’s public Releases API with the installed app version as User-Agent, without a token or music metadata. Checks run on launch and daily while running by default; disable them in Settings → General. Music itself may use the network to stream music; that is separate from MusicPlug.
+Found a problem or have an idea? [Open an issue](https://github.com/20ArmstrongD/MusicPlug/issues). Include your macOS version, MusicPlug version, and what happened.
 
-Launch at login is optional and uses Apple's ServiceManagement API. The build uses an ad-hoc signature, not Developer ID signing or notarization; this repository currently provides source rather than a notarized installer. Do not treat a successful local build as release signing.
-
-## Project layout
-
-```text
-MusicPlug.swift          Player, menu bar, settings, and Music integration
-ReleaseUpdates.swift    Stable release lookup and version validation
-VERSION / BUILD_NUMBER  User-visible version and monotonic build number
-MusicPlug.icon/          Approved editable layered app icon and SVG layers
-build.sh                 Native icon compilation, Swift build, and ad-hoc signing
-docs/USER_GUIDE.md       Feature details and troubleshooting
-docs/DEVELOPMENT.md      Build architecture and verification notes
-scripts/release.py      Verified ZIP packaging and checksum-backed cask generation
-Casks/musicplug.rb       Generated Homebrew cask for the prepared release
-tests/                  Release lookup and packaging configuration checks
-docs/RELEASING.md        ZIP/Homebrew installation and production release procedure
-docs/GITHUB.md           First upload and repository preparation
-docs/CHATGPT_PROMPT.md   Optional creative artwork handoff
-docs/images/            Actual screenshots and compiled icon preview
-```
-
-Local recovery backups, generated `.app` bundles, and earlier flat icon exports remain on disk but are excluded from version control.
-
-### Up Next
-
-The current Music AppleScript dictionary does not expose the live Up Next queue. MusicPlug does not show a guessed playlist order as the queue. Use **Open Apple Music** in the player and view Up Next in Music. Embedded queue viewing is not implemented; Spotify support is also not implemented.
-
-## Status & licensing
-
-This is a personal macOS utility. See [verification notes](docs/DEVELOPMENT.md#verification) for checks actually performed and their limits. The project is licensed under the [MIT License](LICENSE). The license applies to this project’s code and original assets, not third-party music, album artwork, or Apple/Spotify materials. Music artwork shown in screenshots belongs to its respective rights holders. MusicPlug is not affiliated with or endorsed by Apple.
+MusicPlug is available under the [MIT License](LICENSE). Third-party music, album artwork, and Apple/Spotify materials retain their respective rights. MusicPlug is an independent project and is not affiliated with or endorsed by Apple or Spotify.
