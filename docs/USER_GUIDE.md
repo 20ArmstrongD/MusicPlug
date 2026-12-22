@@ -4,7 +4,7 @@
 
 ## Player controls
 
-![Compact player](images/player.jpg)
+![Compact player](images/player.png)
 
 The floating player displays track title, artist, artwork, elapsed time, and playback controls. In the compact layout the right-hand time shows time remaining. Layout changes with window size; the larger control layout shows the total duration beside the timeline.
 
@@ -27,7 +27,19 @@ The installed Music scripting dictionary does not expose the live Up Next queue.
 
 ## Appearance
 
-![Settings overview](images/settings.jpg)
+### Real appearance examples
+
+| Album colors | Light | Dark |
+| :---: | :---: | :---: |
+| ![Album colors appearance](images/appearance-album.png) | ![Light appearance](images/appearance-light.png) | ![Dark appearance](images/appearance-dark.png) |
+
+| Liquid Glass — Regular | Liquid Glass — Clear |
+| :---: | :---: |
+| ![Regular glass appearance](images/appearance-glass.png) | ![Clear glass appearance](images/appearance-glass-clear.png) |
+
+All examples show “Searching (LP Version)” by Change in the same player layout. Glass appearance depends on the background behind the window. Transparent corners let the captures sit cleanly on either light or dark documentation backgrounds.
+
+![Settings overview](images/settings.png)
 
 | Mode | Behavior and controls |
 | --- | --- |
@@ -50,7 +62,7 @@ The application icon's Default, Dark, Clear, and Tinted styles follow macOS **Ap
 
 ## Menu bar icon
 
-![Menu bar customization](images/menu-bar-settings.jpg)
+![Menu bar customization](images/menu-bar-settings.png)
 
 | Setting | Options |
 | --- | --- |

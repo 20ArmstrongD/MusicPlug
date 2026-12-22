@@ -6,7 +6,7 @@ MusicPlug can be distributed as a ZIP and through its own Homebrew tap without a
 
 ## User experience
 
-![Production update controls](images/updates.jpg)
+![Production update controls](images/updates.png)
 
 - **ZIP:** download a production release's `MusicPlug-X.Y.Z-universal.zip`, extract it, quit MusicPlug, and drag `MusicPlug.app` into Applications. Replace the old app when updating. Playback continues in Apple's Music app.
 - **Homebrew:** install from the tap described below. For updates, run `brew update` followed by `brew upgrade --cask 20ArmstrongD/musicplug/musicplug`. Quit MusicPlug before upgrading, then reopen it.
