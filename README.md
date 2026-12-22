@@ -76,6 +76,10 @@ When a production release is available:
 
 **Before you install:** current builds are ad-hoc signed and **not Apple-notarized**. macOS may block first launch. Review [Apple’s guidance on downloaded apps](https://support.apple.com/en-us/102445) and install only software you trust. MusicPlug does not alter Gatekeeper or remove quarantine protections.
 
+### If macOS blocks MusicPlug
+
+For a trusted download, try opening the app once, then use **System Settings → Privacy & Security → Open Anyway** and confirm **Open**. Read the [step-by-step first-launch guide](docs/USER_GUIDE.md#if-macos-blocks-first-launch), including managed-Mac and damaged-app exceptions.
+
 ### Install with Homebrew
 
 Once the production ZIP and cask are published:

@@ -4,6 +4,8 @@
 
 MusicPlug can be distributed as a ZIP and through its own Homebrew tap without an Apple Developer certificate. These are **ad-hoc signed, non-notarized** builds. Homebrew verifies the archive checksum; it does not make the app Apple-notarized or guarantee that Gatekeeper will allow first launch. Review [Apple's guidance](https://support.apple.com/en-us/102445). Neither the app nor the cask removes quarantine or changes Gatekeeper settings.
 
+For first-launch warnings, follow the [consumer instructions for a trusted download](USER_GUIDE.md#if-macos-blocks-first-launch).
+
 ## User experience
 
 ![Production update controls](images/updates.png)
@@ -61,13 +63,13 @@ Work on a feature/release branch and review it through a PR. Do not publish from
 
 The following commands **publish remotely**; run them only when you intend to make this release available. They are not run by the build or packaging scripts.
 
-Create release notes in `dist/release-notes.md`, describing behavior, supported macOS/architectures, and the non-notarized status. From the reviewed release commit:
+Review the tracked [1.0.0 release notes](../release-notes/1.0.0.md), including installation steps, supported macOS/architectures, and the non-notarized status. For later versions, add a matching versioned notes file. Fetch the merged main branch from a network-enabled Terminal before tagging; do not tag an outdated local main or an unmerged release-preparation branch. From the reviewed release commit:
 
 ```sh
 git tag -s v1.0.0 -m "MusicPlug 1.0.0"
 git push origin v1.0.0
 gh release create v1.0.0 --repo 20ArmstrongD/MusicPlug --verify-tag --draft \
-  --title "MusicPlug 1.0.0" --notes-file dist/release-notes.md \
+  --title "MusicPlug 1.0.0" --notes-file release-notes/1.0.0.md \
   dist/MusicPlug-1.0.0-universal.zip \
   dist/MusicPlug-1.0.0-universal.zip.sha256 \
   dist/MusicPlug-1.0.0-release.json
