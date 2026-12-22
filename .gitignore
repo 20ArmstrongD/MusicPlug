@@ -1,0 +1,25 @@
+# Local macOS metadata
+.DS_Store
+._*
+
+# Generated app bundles, build output, and compiler caches
+*.app/
+.build/
+build/
+DerivedData/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+
+# Local recovery copies and previous flat icon exports
+/backups/
+/MusicPlug.png
+/icon.iconset/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision

@@ -1,0 +1,56 @@
+# Development
+
+[Back to README](../README.md)
+
+## Architecture
+
+MusicPlug currently uses one Swift source file and a shell build script. Preserve this small structure unless a concrete change needs more separation.
+
+- **Player:** owns the status item and floating panel, Music Apple Events, settings, timers, window placement, and shortcut registration.
+- **Panel:** SwiftUI player and grouped settings views hosted in AppKit.
+- **VinylView / Vinyl:** Core Animation-backed record artwork, with rotation paused/resumed according to playback state.
+- **HoverGate / HoverExit:** hover delay, suppression, travel, and dismissal behavior.
+- **Menu bar drawing:** cached 18-point `NSImage` template frames; the stationary stylus and center label stay fixed while groove arcs rotate.
+- **App icon:** editable Icon Composer document in `MusicPlug.icon`, compiled by `actool`. Keep its SVG layers and JSON together.
+
+Music metadata is read through `NSAppleScript`; the app requests Automation permission using its Info.plist usage description. Preferences use `@AppStorage` / `UserDefaults`. Login registration uses `SMAppService`, and keyboard shortcut registration uses Carbon.
+
+## Build
+
+```sh
+./build.sh
+```
+
+The build script expects a normal macOS environment with `TMPDIR` set and full Xcode at `/Applications/Xcode.app` unless `DEVELOPER_DIR` is supplied. It does not install dependencies or publish anything. It outputs `MusicPlug.app` beside the source, with bundle identifier `local.donnie.MusicPlug`, menu bar-only `LSUIElement` behavior, compiled icons, and an ad-hoc signature.
+
+The script writes the app in place. Quit the running copy before replacing a build, and preserve a local backup when making changes you may need to undo. Backups and generated apps are deliberately ignored by Git.
+
+## Verification
+
+Completed locally on 2026-12-21, using macOS 27.3 / Xcode 27.3:
+
+- The full existing build script successfully compiled the approved copper Icon Composer asset and app from the user's Terminal session.
+- The subsequent menu bar update compiled successfully with `swiftc`; the already-compiled approved app icon resources were preserved byte-for-byte.
+- `codesign --verify --deep --strict` passed for the rebuilt application.
+- Finder displayed the compiled application icon under native Default/light, Dark, Clear, and Tinted icon styles; the original system style was restored.
+- The menu bar drawing function was rendered in light/dark preview backgrounds; the rebuilt app relaunched and displayed current Music metadata and playback controls.
+- Documentation images were captured from the running app. No app functionality or build behavior was changed for the initial repository preparation. The subsequent Open Apple Music enhancement added a native NSWorkspace action in both player layouts and a visible launch-error alert.
+
+The Open Apple Music enhancement compiled and passed app signature verification. The rebuilt compact player exposed an accessible Open Apple Music button; the action was exercised while a track continued playing, and the player screenshot was refreshed. Launching Music from a fully closed state and the missing-application/error alert path were not manually exercised. The installed Music scripting dictionary was inspected and exposes no live Up Next queue class, command, or property.
+
+The restricted agent environment could not run `actool`'s icon exporter, even with the previous icon; this is why the full build was completed in the user's Terminal. This repository does not yet include automated regression tests, CI, notarization, or an Intel/Apple Silicon compatibility matrix. Visual checks and a successful build do not establish every playback, multi-display, permission, or login-item edge case.
+
+For a functional change, run focused checks appropriate to it, then verify:
+
+```sh
+swiftc -typecheck -module-cache-path "${TMPDIR}/MusicPlugCache" MusicPlug.swift
+codesign --verify --deep --strict --verbose=2 MusicPlug.app
+```
+
+Before distributing a build, manually exercise playback/seek/volume, permission denial/retry, hover and click actions, menu choices, shortcut conflicts, player resize/placement, and launch-at-login behavior as relevant. Do not claim unexecuted checks passed.
+
+## Assets and screenshots
+
+`docs/images/player.jpg`, `settings.jpg`, and `menu-bar-settings.jpg` are actual application-window captures. `app-icon.png` is the native `.icns` export from the compiled copper icon, not the obsolete flat PNG retained locally. The screenshots use Album colors and show real music artwork/metadata; they are documentation captures, not product artwork or an endorsement by the music's rights holders.
+
+Keep screenshots honest: do not synthesize controls, features, or operating-system UI. Creative promotional images can be prepared separately using the [ChatGPT handoff](CHATGPT_PROMPT.md).

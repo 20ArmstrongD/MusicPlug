@@ -1,0 +1,62 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "03-Copper-Stylus.svg",
+          "name": "Copper Stylus"
+        },
+        {
+          "image-name": "02-Copper-Label.svg",
+          "name": "Copper Label"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.12
+      },
+      "name": "Copper Accents",
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "image-name": "01-Vinyl.svg",
+          "name": "Vinyl Record"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      },
+      "name": "Vinyl Record",
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "automatic-gradient": "srgb:0.84314,0.85490,0.87843,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "automatic-gradient": "srgb:0.24,0.25,0.29,1.0"
+      }
+    }
+  ]
+}

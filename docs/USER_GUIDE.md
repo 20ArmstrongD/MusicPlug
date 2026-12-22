@@ -1,0 +1,97 @@
+# MusicPlug user guide
+
+[Back to README](../README.md)
+
+## Player controls
+
+![Compact player](images/player.jpg)
+
+The floating player displays track title, artist, artwork, elapsed time, and playback controls. In the compact layout the right-hand time shows time remaining. Layout changes with window size; the larger control layout shows the total duration beside the timeline.
+
+- **Open Apple Music (arrow leaving a window):** launches Music or brings its existing window forward, without changing playback. Available beside the compact transport controls and in the expanded player header.
+- **Play/pause:** controls playback in Music.
+- **Previous / next:** asks Music to move to the previous or next track.
+- **Timeline:** drag to seek; the new position is sent when you release the slider.
+- **Volume:** opens the volume control and changes Music's volume, rather than the Mac's master volume.
+- **Artwork:** the compact player can show a vinyl record or square artwork. The record spins while playing.
+- **Gear:** opens Settings.
+- **Chevron:** hides the player while leaving MusicPlug in the menu bar.
+
+Drag the player by its background and resize it to choose a compact or larger layout. Its minimum size is 285 × 160 points. The app remembers player dimensions and position, keeps the panel inside the current display's usable area, and supports use alongside full-screen apps. Playback and track details refresh approximately once per second.
+
+## Up Next and Apple Music
+
+MusicPlug is a remote control for Apple’s Music app, not an independent music player. Music owns audio playback and the listening queue. Click **Open Apple Music** to switch to Music, then open its Up Next view.
+
+The installed Music scripting dictionary does not expose the live Up Next queue. Current playlist order is not a reliable replacement when shuffle, Play Next, or autoplay is involved, so MusicPlug does not display a speculative queue. No extra Accessibility permission or UI scripting is introduced for this feature.
+
+## Appearance
+
+![Settings overview](images/settings.jpg)
+
+| Mode | Behavior and controls |
+| --- | --- |
+| Album colors | Uses enlarged, blurred album artwork with a dark overlay as the player background. |
+| Liquid Glass | Native glass on macOS 26+, with Regular/Clear material, glass shading, tint color, and tint strength. |
+| Light | Light player surface with adjustable shade, tint color, and tint strength. |
+| Dark | Dark player surface with adjustable shade, tint color, and tint strength. |
+
+**Reset appearance controls** restores the shading, tint, and glass defaults without selecting a different appearance mode. Settings use native controls and are stored locally.
+
+The application icon's Default, Dark, Clear, and Tinted styles follow macOS **Appearance → Icon & widget style**. These are independent of the player window's appearance picker. The menu bar symbol uses macOS template rendering so it stays monochrome and legible, including when highlighted.
+
+## Player window
+
+- **Hide animation:** Genie, Scale, Fade, or None.
+- **Show gear only on hover:** reduces visible chrome until the pointer enters the player.
+- **Compact player vinyl:** chooses a vinyl visualization instead of square album artwork in the compact player.
+- **Compact player:** returns the player to its compact dimensions.
+- **Move below menu bar:** clears the saved position and returns the player below its menu bar icon.
+
+## Menu bar icon
+
+![Menu bar customization](images/menu-bar-settings.jpg)
+
+| Setting | Options |
+| --- | --- |
+| Icon | Vinyl + stylus, Vinyl, Music note. |
+| Spin menu bar vinyl | Animate the record grooves while Music is playing; disabled for the music-note choice. |
+| Track text | None, Title, Title and artist; long text is truncated to keep the status item bounded. |
+| Paused | Keep visible, Dim, Music note only. Music note only also hides track text while paused. |
+
+The vinyl/stylus design mirrors the app icon's record, center label, and triangular stylus without using color or a full-size icon in the menu bar.
+
+## Hover, click, and shortcuts
+
+- **On hover:** Show player, Quick menu, or Nothing.
+- **Open after:** immediately, 0.35, 0.5, 1, or 2 seconds.
+- **Hide after leaving:** immediately, 0.5, 1, 2, 3, or 5 seconds, or Never.
+- **On click:** show/hide the player, show the quick menu, or do nothing.
+- **Right-click toggles vinyl:** switches between the selected vinyl presentation and the music note.
+- **Menu bar vinyl shortcut:** None, Control–Option–M, or Control–Option–A. This toggles the icon presentation; it is not a play/pause shortcut.
+
+At least one of hover or click must remain available. The hover logic allows travel between the menu bar icon and the player and avoids dismissing the player during volume adjustments or resizing. If a shortcut is already in use, Settings displays an error so you can select the alternative.
+
+## Quick menu
+
+The quick menu can include Show/Hide Player, Play/Pause, and Quit MusicPlug. Settings always remains available. Assign Quick menu to hover or click in Menu bar actions to open it that way.
+
+## Launch at login
+
+Enable **General → Launch at login** to register MusicPlug with macOS. If approval is required, follow the message to System Settings → Login Items. Keep the built app in a stable location and avoid keeping multiple running copies.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Open Apple Music | Launch Music using the provided button, then choose a track. |
+| Choose a song in Music | Music is running but has no usable current track. |
+| Automation permission message | Allow MusicPlug to control Music in Privacy & Security → Automation, then select Retry. |
+| Missing artwork | Some tracks do not provide artwork. MusicPlug retries unavailable artwork periodically. |
+| Player is in an inconvenient position | Use Move below menu bar; reconnecting displays also triggers placement recovery. |
+| Shortcut unavailable | Choose the other built-in shortcut or disable the shortcut. |
+| Updated source but old behavior | Quit the running MusicPlug instance, rebuild, and launch the new app. |
+| Updated app icon still looks old | Quit/reopen the app and revisit the folder in Finder; native icon caches can lag behind an in-place rebuild. |
+| Icon compilation fails | Confirm full Xcode is installed. Restricted execution environments can prevent `actool`'s icon exporter from running; build from your normal Terminal session. |
+
+Playback features depend on the Music app's Apple Events interface and the availability of a current track. MusicPlug does not implement streaming, offline downloads, playlist editing, a library browser, or controls for other music services.
