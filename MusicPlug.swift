@@ -261,6 +261,17 @@ final class Player: NSObject, ObservableObject, NSApplicationDelegate, NSWindowD
         }
     }
     private var previousSize = NSSize(width:285,height:160)
+    @Published var checkingForUpdates = false
+    @Published var updateStatus = "Check for the latest production release."
+    @Published var availableRelease: URL?
+    @AppStorage("automaticallyCheckForUpdates") var automaticallyCheckForUpdates = true {
+        didSet { configureUpdates() }
+    }
+    private var updateTimer: Timer?
+    private var lastUpdateAttempt = Date.distantPast
+    private let updateInterval: TimeInterval = 24 * 60 * 60
+    var appVersion: String { Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "" }
+    var appBuild: String { Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "" }
     @Published var musicOpenError: String?
     @Published var error = ""
     @AppStorage("appearanceMode") var theme: Theme = UserDefaults.standard.bool(forKey:"liquidGlass") ? .glass : .album {
@@ -354,6 +365,7 @@ final class Player: NSObject, ObservableObject, NSApplicationDelegate, NSWindowD
         }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), nil)
         register()
         refresh()
+        configureUpdates()
         // Surface the reorganized settings once for existing installations.
         let defaults = UserDefaults.standard
         if defaults.object(forKey:"paused") != nil && !defaults.bool(forKey:"sawGroupedSettings") {
@@ -516,6 +528,7 @@ final class Player: NSObject, ObservableObject, NSApplicationDelegate, NSWindowD
         if menuPlayback && !title.isEmpty { add(playing ? "Pause" : "Play", #selector(togglePlayback)) }
         if menu.numberOfItems > 0 { menu.addItem(.separator()) }
         add("Settings…", #selector(openSettings))
+        add(availableRelease == nil ? "Check for Updates…" : "Update Available…", #selector(checkForUpdates))
         if menuQuit {
             menu.addItem(withTitle:"Quit MusicPlug",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"").target = NSApp
         }
@@ -720,6 +733,70 @@ final class Player: NSObject, ObservableObject, NSApplicationDelegate, NSWindowD
         guard target != volume else { return }
         _ = script("set sound volume to \(Int(target))")
         if !denied { volume = target }
+    }
+
+    private func configureUpdates() {
+        updateTimer?.invalidate()
+        updateTimer = nil
+        guard automaticallyCheckForUpdates else { return }
+        // Check on launch, then at most daily during this process. Failed
+        // background requests are retried tomorrow rather than on a tight loop.
+        if Date().timeIntervalSince(lastUpdateAttempt) >= updateInterval {
+            performUpdateCheck(manual:false)
+        }
+        updateTimer = Timer.scheduledTimer(withTimeInterval:updateInterval,repeats:true) { [weak self] _ in
+            self?.performUpdateCheck(manual:false)
+        }
+    }
+
+    @objc func checkForUpdates() { performUpdateCheck(manual:true) }
+
+    private func performUpdateCheck(manual:Bool) {
+        guard !checkingForUpdates else { return }
+        checkingForUpdates = true
+        lastUpdateAttempt = Date()
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { self.checkingForUpdates = false }
+            do {
+                let result = try await ProductionUpdates.lookup(currentVersion:self.appVersion)
+                let alert = NSAlert()
+                switch result {
+                case .available(let version,let page):
+                    self.availableRelease = page
+                    self.updateStatus = "MusicPlug \(version) is available."
+                    alert.messageText = self.updateStatus
+                    alert.informativeText = "Homebrew users: run brew update, then brew upgrade --cask 20ArmstrongD/musicplug/musicplug. ZIP users: open the release page, download the ZIP, quit MusicPlug, and replace it in Applications. Music playback will continue in Apple Music."
+                    alert.addButton(withTitle:"View Release")
+                    alert.addButton(withTitle:"Later")
+                case .upToDate:
+                    self.availableRelease = nil
+                    self.updateStatus = "MusicPlug is up to date."
+                    alert.messageText = self.updateStatus
+                    alert.informativeText = "Installed version: \(self.appVersion)."
+                case .noProductionRelease:
+                    self.availableRelease = nil
+                    self.updateStatus = "No production release has been published yet."
+                    alert.messageText = "No Production Releases Yet"
+                    alert.informativeText = self.updateStatus
+                }
+                if manual || self.availableRelease != nil {
+                    NSApp.activate(ignoringOtherApps:true)
+                    if alert.runModal() == .alertFirstButtonReturn, let page = self.availableRelease {
+                        NSWorkspace.shared.open(page)
+                    }
+                }
+            } catch {
+                self.updateStatus = "Couldn’t check for updates. \(error.localizedDescription)"
+                if manual {
+                    let alert = NSAlert()
+                    alert.messageText = "Couldn’t Check for Updates"
+                    alert.informativeText = self.updateStatus
+                    NSApp.activate(ignoringOtherApps:true)
+                    alert.runModal()
+                }
+            }
+        }
     }
 
     func openMusic() {
@@ -1126,6 +1203,11 @@ struct Panel: View {
             }
             Divider()
             section("General", "gearshape", $generalExpanded) {
+                Text("MusicPlug \(p.appVersion) (\(p.appBuild))").font(.caption).foregroundStyle(.secondary)
+                Button(p.checkingForUpdates ? "Checking…" : "Check for Updates…") { p.checkForUpdates() }
+                    .disabled(p.checkingForUpdates)
+                Toggle("Check for updates automatically",isOn:$p.automaticallyCheckForUpdates)
+                Text(p.updateStatus).font(.caption).foregroundStyle(.secondary)
                 Toggle("Launch at login",isOn:Binding(get:{p.login},set:{ enabled in
                     do {
                         if enabled { try SMAppService.mainApp.register() }
@@ -1174,7 +1256,12 @@ struct Panel: View {
     }
 }
 
-let app = NSApplication.shared
-let player = Player()
-app.delegate = player
-app.run()
+@main
+struct MusicPlugApplication {
+    static func main() {
+        let app = NSApplication.shared
+        let player = Player()
+        app.delegate = player
+        withExtendedLifetime(player) { app.run() }
+    }
+}

@@ -4,7 +4,7 @@
 
 ## Architecture
 
-MusicPlug currently uses one Swift source file and a shell build script. Preserve this small structure unless a concrete change needs more separation.
+MusicPlug uses `MusicPlug.swift` for the UI/player, `ReleaseUpdates.swift` for the Foundation-only release client, and a shell build script. Preserve this small structure unless a concrete change needs more separation.
 
 - **Player:** owns the status item and floating panel, Music Apple Events, settings, timers, window placement, and shortcut registration.
 - **Panel:** SwiftUI player and grouped settings views hosted in AppKit.
@@ -21,7 +21,7 @@ Music metadata is read through `NSAppleScript`; the app requests Automation perm
 ./build.sh
 ```
 
-The build script expects a normal macOS environment with `TMPDIR` set and full Xcode at `/Applications/Xcode.app` unless `DEVELOPER_DIR` is supplied. It does not install dependencies or publish anything. It outputs `MusicPlug.app` beside the source, with bundle identifier `local.donnie.MusicPlug`, menu bar-only `LSUIElement` behavior, compiled icons, and an ad-hoc signature.
+The build script expects a normal macOS environment (`TMPDIR` falls back to `/tmp`) and full Xcode at `/Applications/Xcode.app` unless `DEVELOPER_DIR` is supplied. It does not install dependencies or publish anything. It outputs `MusicPlug.app` beside the source, with bundle identifier `local.donnie.MusicPlug`, menu bar-only `LSUIElement` behavior, compiled icons, and an ad-hoc signature.
 
 The script writes the app in place. Quit the running copy before replacing a build, and preserve a local backup when making changes you may need to undo. Backups and generated apps are deliberately ignored by Git.
 
@@ -38,12 +38,12 @@ Completed locally on 2026-12-21, using macOS 27.3 / Xcode 27.3:
 
 The Open Apple Music enhancement compiled and passed app signature verification. The rebuilt compact player exposed an accessible Open Apple Music button; the action was exercised while a track continued playing, and the player screenshot was refreshed. Launching Music from a fully closed state and the missing-application/error alert path were not manually exercised. The installed Music scripting dictionary was inspected and exposes no live Up Next queue class, command, or property.
 
-The restricted agent environment could not run `actool`'s icon exporter, even with the previous icon; this is why the full build was completed in the user's Terminal. This repository does not yet include automated regression tests, CI, notarization, or an Intel/Apple Silicon compatibility matrix. Visual checks and a successful build do not establish every playback, multi-display, permission, or login-item edge case.
+The restricted agent environment could not run `actool`'s icon exporter, even with the previous icon; this is why the full build was completed in the user's Terminal. Release-client tests and packaging-configuration tests are now included; there is no broad UI regression suite, CI, notarization, or Intel/Apple Silicon runtime compatibility matrix. Visual checks and a successful build do not establish every playback, multi-display, permission, or login-item edge case.
 
 For a functional change, run focused checks appropriate to it, then verify:
 
 ```sh
-swiftc -typecheck -module-cache-path "${TMPDIR}/MusicPlugCache" MusicPlug.swift
+swiftc -typecheck -parse-as-library -module-cache-path "${TMPDIR:-/tmp}/MusicPlugCache" MusicPlug.swift ReleaseUpdates.swift
 codesign --verify --deep --strict --verbose=2 MusicPlug.app
 ```
 
@@ -54,3 +54,9 @@ Before distributing a build, manually exercise playback/seek/volume, permission 
 `docs/images/player.jpg`, `settings.jpg`, and `menu-bar-settings.jpg` are actual application-window captures. `app-icon.png` is the native `.icns` export from the compiled copper icon, not the obsolete flat PNG retained locally. The screenshots use Album colors and show real music artwork/metadata; they are documentation captures, not product artwork or an endorsement by the music's rights holders.
 
 Keep screenshots honest: do not synthesize controls, features, or operating-system UI. Creative promotional images can be prepared separately using the [ChatGPT handoff](CHATGPT_PROMPT.md).
+
+## Production distribution
+
+See [RELEASING.md](RELEASING.md) for the version/build policy, universal ZIP packaging, exact archive checksum and Homebrew cask, and manual publication steps. The update client uses the public GitHub API; it does not install updates. The code uses an explicit `@main` entry point now that the app has multiple Swift source files. No Sparkle dependency or signing keys were introduced.
+
+Local verification for this change: production filtering/version/HTTP/offline tests passed using an injected URLSession; all Python release-configuration tests passed; both arm64 and x86_64 optimized app builds compiled. The extracted ZIP passed code-signature verification, and its checksum matches the generated cask and manifest. Duplicate packaging was refused without modifying the existing ZIP. Ruby syntax checking passed for the cask. The relaunched app displayed version 1.0.0/build 2, performed a real manual check reporting no production releases, and allowed automatic checking to be toggled off/on. Playback continued after returning to the player. `docs/images/updates.jpg` captures the actual controls. Full icon compilation used the previously verified approved resources via explicit `--reuse-icon`, because this session cannot run actool's exporter; no icon source changed. Real Homebrew install/upgrade and Intel runtime testing have not been performed.

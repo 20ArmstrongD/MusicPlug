@@ -23,3 +23,8 @@ xcuserdata/
 *.p12
 *.p8
 *.mobileprovision
+
+# Prepared release archives and Python caches
+/dist/
+__pycache__/
+*.pyc
