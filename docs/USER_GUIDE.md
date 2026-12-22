@@ -97,16 +97,30 @@ Automatic checks run at launch and every 24 hours while MusicPlug stays running;
 - ZIP installation: download the newer ZIP, quit MusicPlug, and replace the app in Applications.
 - Homebrew installation: quit MusicPlug, run `brew update` and `brew upgrade --cask 20ArmstrongD/musicplug/musicplug`, then reopen it.
 
-Music keeps playing independently. MusicPlug does not silently download or install code. Builds are not Apple-notarized, so macOS may block first launch. Installation becomes available after the first production assets are published; see [Releases & Homebrew](RELEASING.md).
+Music keeps playing independently. MusicPlug does not silently download or install code. Builds are not Apple-notarized, so macOS may block first launch. Use the [published release](https://github.com/20ArmstrongD/MusicPlug/releases/tag/v1.0.0); see [Releases & Homebrew](RELEASING.md) for installation details.
 
 ## Launch at login
 
 Enable **General → Launch at login** to register MusicPlug with macOS. If approval is required, follow the message to System Settings → Login Items. Keep the built app in a stable location and avoid keeping multiple running copies.
 
+## If macOS blocks first launch
+
+MusicPlug 1.0.0 is not Apple-notarized. A download may be blocked because macOS cannot verify its developer or check it for malicious software. If you trust the [official release](https://github.com/20ArmstrongD/MusicPlug/releases/tag/v1.0.0) and believe the download is intact, Apple's supported per-app exception is:
+
+1. Extract the ZIP, move **MusicPlug.app** to **Applications**, and try opening it once.
+2. Open **System Settings → Privacy & Security** and find MusicPlug's blocked-app notice in the security area.
+3. Choose **Open Anyway**, then authenticate if requested.
+4. Confirm **Open** when macOS asks again.
+
+This authorizes that copy of the app; it does not notarize it. Managed Macs may withhold this option—ask your administrator. A malware or damaged-app warning is different: stop and investigate rather than treating it as routine first-launch approval.
+
+See [Apple's official instructions](https://support.apple.com/en-us/102445). No Terminal commands or global security changes are needed for these steps.
+
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
+| Developer verification / notarization warning | Follow [macOS first-launch instructions](#if-macos-blocks-first-launch) only for a trusted, intact download. |
 | Open Apple Music | Launch Music using the provided button, then choose a track. |
 | Choose a song in Music | Music is running but has no usable current track. |
 | Automation permission message | Allow MusicPlug to control Music in Privacy & Security → Automation, then select Retry. |
