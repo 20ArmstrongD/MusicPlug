@@ -66,3 +66,9 @@ Local verification for this change: production filtering/version/HTTP/offline te
 The player and appearance gallery were captured live while “Searching (LP Version)” by Change played. Album colors, Light, Dark, and both Liquid Glass materials use the same player dimensions. Original appearance, Regular glass material, tint/shading, disclosure state, and player layout were restored; playback was not paused or changed. Settings/menu/update captures were refreshed as well.
 
 Screenshot JPEGs were converted losslessly from their decoded pixels to PNG, with a supersampled rounded alpha mask applied only at the window perimeter. Every RGB pixel and original image dimension was preserved; no UI, text, or artwork was generated or retouched. Raw captures are retained in the ignored local backups folder. The application icon preview remains unchanged.
+
+## Animated walkthroughs
+
+`docs/images/menu-customization.gif` and `appearance-switching.gif` are six-frame looping walkthroughs assembled from genuine MusicPlug window captures, with editorial captions and pauses between steps. They are not continuous recordings of the system menu bar or fabricated UI. The menu walkthrough shows the settings icon picker, selecting Music note, restoring Vinyl + stylus, and returning to the player. The appearance walkthrough shows the native appearance picker and the current player in Album colors, Regular Liquid Glass, Light, and Dark.
+
+Captured while “Rodney Yates” by David Holmes played. Playback was not paused or skipped. Original icon, animation, appearance, material, shading/tint, and disclosure settings were restored. Only the screenshot perimeter was masked before compositing; GIF palette quantization is lossy. Both GIFs have transparent outer corners, loop indefinitely, use a 416 × 444 canvas, and are under 220 KB. Raw captures, accessibility-state receipts, renderer, and PNG previews are retained locally under ignored `.build/demo/`.
