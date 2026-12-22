@@ -76,6 +76,17 @@ At least one of hover or click must remain available. The hover logic allows tra
 
 The quick menu can include Show/Hide Player, Play/Pause, and Quit MusicPlug. Settings always remains available. Assign Quick menu to hover or click in Menu bar actions to open it that way.
 
+## Production updates
+
+Settings → General shows the installed version/build, **Check for Updates…**, an update-check status, and **Check for updates automatically**. The quick menu also provides **Check for Updates…** (or **Update Available…** when an update has been found).
+
+Automatic checks run at launch and every 24 hours while MusicPlug stays running; disable the toggle to stop them. A new stable release opens an offer to view its official GitHub release page. Manual checks distinguish no published release, already up to date, a newer release, and network/server errors. Drafts, prereleases, and releases without the expected universal ZIP are not offered. No GitHub account or music data is sent.
+
+- ZIP installation: download the newer ZIP, quit MusicPlug, and replace the app in Applications.
+- Homebrew installation: quit MusicPlug, run `brew update` and `brew upgrade --cask 20ArmstrongD/musicplug/musicplug`, then reopen it.
+
+Music keeps playing independently. MusicPlug does not silently download or install code. Builds are not Apple-notarized, so macOS may block first launch. Installation becomes available after the first production assets are published; see [Releases & Homebrew](RELEASING.md).
+
 ## Launch at login
 
 Enable **General → Launch at login** to register MusicPlug with macOS. If approval is required, follow the message to System Settings → Login Items. Keep the built app in a stable location and avoid keeping multiple running copies.
