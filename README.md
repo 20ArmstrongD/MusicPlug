@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/20ArmstrongD/MusicPlug/releases">View releases</a> ·
   <a href="#install">Install</a> ·
+  <a href="#see-it-in-action">Watch walkthroughs</a> ·
   <a href="#choose-your-look">Appearance gallery</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a>
 </p>
@@ -32,6 +33,14 @@ MusicPlug gives **Apple’s existing Music app** a compact floating controller. 
 - **Make it yours.** Choose album-inspired colors, Liquid Glass, Light, or Dark, with shading and tint options where available.
 - **Keep the menu bar tidy.** Pick vinyl + stylus, vinyl, or a music note. Add spinning grooves or track text if you like.
 - **Jump into Music.** Open Apple Music directly from the player whenever you want your library or Up Next.
+
+## See it in action
+
+| Customize the menu bar | Switch appearances |
+| :---: | :---: |
+| ![Looping walkthrough of the native menu bar icon picker, music note option, and restored vinyl-and-stylus setting](docs/images/menu-customization.gif) | ![Looping walkthrough of the appearance picker and Album colors, Liquid Glass, Light, and Dark player](docs/images/appearance-switching.gif) |
+
+Real app captures, paused between steps for readability. Open either GIF for a larger view.
 
 ## Choose your look
 
